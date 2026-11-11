@@ -28,6 +28,7 @@ import {
 } from 'react';
 import debounce from 'lodash-es/debounce';
 import {isAssistantMessage} from '../../utils/guard';
+import {setStorageItem} from '../../utils/storage';
 import {createUserMessage, type Message} from '../../models/Message';
 import type {UpdateMessagePayload, Resolve, ShowModalPayload, ModalType} from '../../types';
 import AssistantMessageItem from './AssistantMessageItem';
@@ -132,7 +133,7 @@ function Provider({children, onReady, eventBus}: ProviderProps) {
   const debouncedSaveHistory = useMemo(
     () =>
       debounce((historyList: HistoryItem[]) => {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(historyList));
+        setStorageItem(STORAGE_KEY, JSON.stringify(historyList));
       }, 500),
     [],
   );

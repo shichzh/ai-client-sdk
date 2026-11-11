@@ -14,12 +14,13 @@
  * limitations under the License.
  */
 
-import {isAssistantMessage} from '../utils/guard';
+import {isAssistantMessage, isHistoryItemArray} from '../utils/guard';
+import {getStorageItem} from '../utils/storage';
 import type {Message} from '../models/Message';
 import type {UpdateMessagePayload} from '../types';
 import {type HistoryItem, createHistoryItem} from '../models/HistoryItem';
 
-export const STORAGE_KEY = 'chatHistory';
+export const STORAGE_KEY = 'ai-client-sdk:chatHistory';
 
 interface State {
   completedMessages: Message[];
@@ -38,10 +39,16 @@ type Action =
   | {type: 'DELETE_HISTORY'; payload: string};
 
 const getHistoryList = (): HistoryItem[] => {
-  const saved = localStorage.getItem(STORAGE_KEY);
+  const saved = getStorageItem(STORAGE_KEY);
   if (saved) {
     try {
-      return JSON.parse(saved) as HistoryItem[];
+      const parsed: unknown = JSON.parse(saved);
+      /* 校验历史项与 messages 元素结构：不符（如宿主用同名键写入其他数据）时直接丢弃，
+         否则 historyList.map / 选中历史项后的消息渲染会在渲染期抛错并触发整面板兜底 */
+      if (isHistoryItemArray(parsed)) {
+        return parsed;
+      }
+      console.error('Invalid saved history, expected HistoryItem[]:', parsed);
     } catch {
       console.error('Failed to parse saved history:', saved);
     }
