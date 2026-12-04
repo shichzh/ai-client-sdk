@@ -55,11 +55,18 @@ const isMessage = (value: unknown): value is Message => {
   if (!('content' in value) || typeof value.content !== 'string') {
     return false;
   }
-  const role: unknown = 'role' in value ? value.role : undefined;
-  if (role === 'system' || role === 'user' || role === 'assistant' || role === null) {
+  if (!('role' in value)) {
+    return false;
+  }
+  if (
+    value.role === 'system' ||
+    value.role === 'user' ||
+    value.role === 'assistant' ||
+    value.role === null
+  ) {
     return true;
   }
-  return role === 'tool' && 'tool_call_id' in value && typeof value.tool_call_id === 'string';
+  return value.role === 'tool' && 'tool_call_id' in value && typeof value.tool_call_id === 'string';
 };
 
 /** 聚合只依赖 index，其余字段在 #mergeToolCalls / 归一化阶段再判空 */
