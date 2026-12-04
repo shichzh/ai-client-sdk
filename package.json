@@ -70,7 +70,7 @@
     "pure-javascript"
   ],
   "dependencies": {
-    "@ant-design/cssinjs": "^2.2.0",
+    "@ant-design/cssinjs": "~2.1.2",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "antd": "^6.7.2",
     "dayjs": "^1.11.23",
