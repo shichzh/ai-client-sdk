@@ -256,7 +256,7 @@ function Provider({children, onReady, eventBus}: ProviderProps) {
   }, [userInputValue, submitMessage]);
 
   const translate = useCallback(async () => {
-    await submitMessage('翻译成中文并分析语法');
+    await submitMessage('翻译成中文并讲解语法');
   }, [submitMessage]);
 
   const stop = useCallback(async () => {
