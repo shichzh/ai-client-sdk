@@ -379,11 +379,6 @@
   color: var(--aic-danger);
 }
 
-.shortcut-bar {
-  display: flex;
-  gap: 8px;
-}
-
 .user-input-container {
   display: flex;
   flex-direction: column;

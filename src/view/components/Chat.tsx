@@ -64,7 +64,6 @@ interface Actions {
   closeModal: () => void;
   deleteContext: () => void;
   send: () => Promise<void>;
-  translate: () => Promise<void>;
   stop: () => Promise<void>;
   create: () => Promise<void>;
   keyDown: (e: KeyboardEvent<HTMLTextAreaElement>) => void;
@@ -255,10 +254,6 @@ function Provider({children, onReady, eventBus}: ProviderProps) {
     await submitMessage(userInputValue);
   }, [userInputValue, submitMessage]);
 
-  const translate = useCallback(async () => {
-    await submitMessage('翻译成中文并讲解语法');
-  }, [submitMessage]);
-
   const stop = useCallback(async () => {
     await eventBus.publish('stop');
     dispatch({type: 'STOP'});
@@ -379,7 +374,6 @@ function Provider({children, onReady, eventBus}: ProviderProps) {
     closeModal,
     deleteContext,
     send,
-    translate,
     stop,
     create,
     keyDown,

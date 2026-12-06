@@ -63,44 +63,29 @@ function ActionBar() {
 }
 
 /* ─────────────────────────────────────────────────────────────────────
- * Context — 上下文展示区（含翻译快捷按钮）
+ * Context — 上下文展示区
  * ───────────────────────────────────────────────────────────────────── */
 function Context() {
   const {state, actions} = useChat();
-  const {context, streamingMessage} = state;
-  const {deleteContext, translate} = actions;
+  const {context} = state;
+  const {deleteContext} = actions;
 
   if (!context) {
     return null;
   }
 
   return (
-    <>
-      <div className="context-container">
-        <p className="context-text">{context}</p>
-        <button
-          className="context-delete"
-          type="button"
-          aria-label="删除上下文"
-          onClick={deleteContext}
-        >
-          <DeleteIcon />
-        </button>
-      </div>
-      <div className="shortcut-bar">
-        <button
-          className="text square"
-          type="button"
-          aria-label="翻译"
-          onClick={() => {
-            void translate();
-          }}
-          disabled={!!streamingMessage}
-        >
-          翻译
-        </button>
-      </div>
-    </>
+    <div className="context-container">
+      <p className="context-text">{context}</p>
+      <button
+        className="context-delete"
+        type="button"
+        aria-label="删除上下文"
+        onClick={deleteContext}
+      >
+        <DeleteIcon />
+      </button>
+    </div>
   );
 }
 
@@ -148,7 +133,7 @@ function StopButton() {
 }
 
 /* ─────────────────────────────────────────────────────────────────────
- * UserInput — 消息编辑区（context 引用 + 快捷操作 + 输入框 + 发送/停止按钮）
+ * UserInput — 消息编辑区（context 引用 + 输入框 + 发送/停止按钮）
  * ───────────────────────────────────────────────────────────────────── */
 function UserInput() {
   const {state, actions, meta} = useChat();
